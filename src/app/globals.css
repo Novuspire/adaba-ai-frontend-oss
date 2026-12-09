@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-emergency: var(--emergency);
+  --color-emergency-foreground: var(--emergency-foreground);
+  --color-status-accepted: var(--status-accepted);
+  --color-status-review: var(--status-review);
+  --color-status-context: var(--status-context);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-interactive: var(--brand-interactive);
+  --color-brand-blue-surface: var(--brand-blue-surface);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+  --color-brand-gold-ink: var(--brand-gold-ink);
+  --color-brand-warm-surface: var(--brand-warm-surface);
+  --color-brand-impact-surface: var(--brand-impact-surface);
+  --color-lawyer-sidebar-background: var(--lawyer-sidebar-background);
+  --color-organisation-canvas: var(--organisation-canvas);
+  --color-organisation-surface: var(--organisation-surface);
+  --color-organisation-ink: var(--organisation-ink);
+  --color-organisation-muted: var(--organisation-muted);
+  --color-organisation-line: var(--organisation-line);
+  --color-organisation-sand: var(--organisation-sand);
+  --color-organisation-sand-ink: var(--organisation-sand-ink);
+  --color-organisation-mint: var(--organisation-mint);
+  --color-organisation-mint-ink: var(--organisation-mint-ink);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
+  --font-mono: var(--font-ibm-plex-mono);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.7);
+  --radius-3xl: calc(var(--radius) * 2.1);
+  --shadow-card: 0 18px 44px -24px rgb(18 61 89 / 0.26);
+}
+
+:root {
+  color-scheme: light;
+  --brand-primary: #19547b;
+  --brand-primary-dark: #123d59;
+  --brand-interactive: #39708c;
+  --brand-blue-surface: #eaf1f5;
+  --brand-gold: #ffd89b;
+  --brand-gold-soft: #f6c978;
+  --brand-gold-ink: #9a6508;
+  --brand-warm-surface: #fff4e1;
+  --brand-impact-surface: #fbf7f4;
+  --lawyer-sidebar-background: #0b1f33;
+  --organisation-canvas: #f3f7f8;
+  --organisation-surface: #ffffff;
+  --organisation-ink: #142d43;
+  --organisation-muted: #526c7e;
+  --organisation-line: #dce6eb;
+  --organisation-sand: #e5d2ad;
+  --organisation-sand-ink: #173f58;
+  --organisation-mint: #e5f3ed;
+  --organisation-mint-ink: #176754;
+  --background: #fbfaf7;
+  --foreground: #182830;
+  --card: #ffffff;
+  --card-foreground: #182830;
+  --popover: #ffffff;
+  --popover-foreground: #182830;
+  --primary: #19547b;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1f5;
+  --secondary-foreground: #123d59;
+  --muted: #eaf1f5;
+  --muted-foreground: #66757d;
+  --accent: #ffd89b;
+  --accent-foreground: #182830;
+  --destructive: #a94747;
+  --border: #dde5e8;
+  --input: #dde5e8;
+  --ring: #39708c;
+  --success: #55796d;
+  --success-foreground: #ffffff;
+  --emergency: #a94747;
+  --emergency-foreground: #ffffff;
+  --status-accepted: #0e6e4e;
+  --status-review: #0a4fec;
+  --status-context: #c25c02;
+  --radius: 0.625rem;
+  --dashboard-type-scale: 1.04;
+}
+
+@layer utilities {
+  .dashboard-typography {
+    font-size: calc(var(--dashboard-type-scale) * 1rem);
+    --text-xs: calc(0.75rem * var(--dashboard-type-scale));
+    --text-sm: calc(0.875rem * var(--dashboard-type-scale));
+    --text-base: calc(1rem * var(--dashboard-type-scale));
+    --text-lg: calc(1.125rem * var(--dashboard-type-scale));
+    --text-xl: calc(1.25rem * var(--dashboard-type-scale));
+    --text-2xl: calc(1.5rem * var(--dashboard-type-scale));
+    --text-3xl: calc(1.875rem * var(--dashboard-type-scale));
+    --text-4xl: calc(2.25rem * var(--dashboard-type-scale));
+    --text-5xl: calc(3rem * var(--dashboard-type-scale));
+    --text-6xl: calc(3.75rem * var(--dashboard-type-scale));
+    --text-7xl: calc(4.5rem * var(--dashboard-type-scale));
+    --text-8xl: calc(6rem * var(--dashboard-type-scale));
+    --text-9xl: calc(8rem * var(--dashboard-type-scale));
+  }
+
+  .dashboard-typography .dashboard-type-page-title {
+    font-size: calc(var(--dashboard-type-scale) * clamp(1.875rem, 1.65rem + 0.4vw, 2.25rem));
+  }
+
+  .dashboard-typography .dashboard-type-metric {
+    font-size: calc(var(--dashboard-type-scale) * 1.875rem);
+  }
+
+  .dashboard-typography .dashboard-type-section-title {
+    font-size: calc(var(--dashboard-type-scale) * 1.25rem);
+  }
+
+  .dashboard-typography .dashboard-type-card-title {
+    font-size: calc(var(--dashboard-type-scale) * 1.125rem);
+  }
+
+  .dashboard-typography .dashboard-type-body {
+    font-size: calc(var(--dashboard-type-scale) * 1rem);
+  }
+
+  .dashboard-typography .dashboard-type-data {
+    font-size: calc(var(--dashboard-type-scale) * 0.90625rem);
+  }
+
+  .dashboard-typography .dashboard-type-label {
+    font-size: calc(var(--dashboard-type-scale) * 0.875rem);
+  }
+
+  .dashboard-typography .dashboard-type-meta {
+    font-size: calc(var(--dashboard-type-scale) * 0.75rem);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  label,
+  nav {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background: var(--brand-gold);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--ring) 42%, transparent);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

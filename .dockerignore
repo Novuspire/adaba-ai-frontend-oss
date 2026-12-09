@@ -1,0 +1,20 @@
+.git
+.github
+node_modules
+.next
+.env*
+!.env.example
+coverage
+test-results
+playwright-report
+scripts/__pycache__
+*.pem
+.DS_Store
+
+# Exclude local documentation, hidden workspace files and asset sidecars.
+/.*
+!.env.example
+docs/
+*.md
+!README.md
+*.webp.json

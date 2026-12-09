@@ -1,0 +1,29 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { patchCurrentUser } from "@/features/users/api";
+import type { User } from "@/features/users/types";
+import { workspaceRequest } from "@/features/workspace/client";
+import { preferenceSchema, type Preferences, type Dashboard } from "@/features/workspace/schemas";
+const notificationLabels = { cases: "Routine case updates", messages: "Messages and clarification requests", feedback: "Feedback activity" };
+export function WorkspaceSettingsSection({ dashboard, user, preferences, error }: { dashboard: Dashboard; user: User | null; preferences: Preferences | null; error: string | null }) {
+  const router = useRouter(); const client = useQueryClient();
+  const [first, setFirst] = useState(user?.first_name ?? ""), [last, setLast] = useState(user?.last_name ?? "");
+  const [alias, setAlias] = useState(user?.survivor_alias ?? "");
+  const [options, setOptions] = useState(preferences); const [busy, setBusy] = useState<string | null>(null); const [notice, setNotice] = useState(""); const [failed, setFailed] = useState(false);
+  async function save(event: FormEvent, kind: "profile" | "notifications") {
+    event.preventDefault(); setBusy(kind); setNotice(""); setFailed(false);
+    try { if (kind === "profile") { await patchCurrentUser({ ...(first.trim() ? { first_name: first.trim() } : {}), ...(last.trim() ? { last_name: last.trim() } : {}), ...(dashboard === "survivor" ? { survivor_alias: alias.trim() || null } : {}) }); router.refresh(); }
+      else if (options) { setOptions(preferenceSchema.parse(await workspaceRequest("preferences", { method: "PATCH", body: JSON.stringify(options) }))); await client.invalidateQueries({ queryKey: ["workspace-notifications"] }); }
+      setNotice(kind === "profile" ? "Profile saved." : "Notification preferences saved.");
+    } catch (e) { setFailed(true); setNotice(e instanceof Error ? e.message : "Changes could not be saved. Please try again."); } finally { setBusy(null); }
+  }
+  return <section className="mx-auto max-w-[950px] px-5 py-8 sm:px-8"><h1 className="font-heading text-3xl font-bold text-brand-primary">Profile & settings</h1><p className="mt-2 text-sm text-muted-foreground">Manage your account details and in-app updates.</p>{error ? <div role="alert" className="mt-6 rounded-xl border bg-card p-5"><p>{error}</p><Button variant="outline" className="mt-3" onClick={() => router.refresh()}>Reload settings</Button></div> : null}{notice ? <p role={failed ? "alert" : "status"} className="mt-5 rounded-lg border bg-card p-4 text-sm">{notice}</p> : null}
+    {user ? <form onSubmit={event => void save(event,"profile")} className="mt-7 border-b pb-8"><h2 className="font-heading text-xl font-semibold">Your profile</h2><p className="mt-2 break-all text-sm text-muted-foreground">{user.email}</p><fieldset disabled={Boolean(busy)} className="mt-5 grid gap-5 sm:grid-cols-2">{dashboard === "survivor" ? <div className="sm:col-span-2"><label htmlFor="profile-alias" className="mb-2 block text-sm font-medium">Alias (optional)</label><Input id="profile-alias" value={alias} onChange={e => setAlias(e.target.value)} maxLength={120} autoComplete="off" aria-describedby="profile-alias-hint" /><span id="profile-alias-hint" className="mt-2 block max-w-prose text-sm text-muted-foreground">Shown on your existing and new cases, messages and feedback instead of your legal name.</span></div> : null}<label><span className="mb-2 block text-sm font-medium">{dashboard === "survivor" ? "Legal first name" : "First name"}</span><Input value={first} onChange={e => setFirst(e.target.value)} maxLength={255} required={dashboard !== "survivor"} autoComplete="given-name" /></label><label><span className="mb-2 block text-sm font-medium">{dashboard === "survivor" ? "Legal last name" : "Last name"}</span><Input value={last} onChange={e => setLast(e.target.value)} maxLength={255} required={dashboard !== "survivor"} autoComplete="family-name" /></label></fieldset><Button type="submit" disabled={Boolean(busy) || (dashboard !== "survivor" && (!first.trim() || !last.trim()))} className="mt-5">{busy === "profile" ? "Saving…" : "Save profile"}</Button>{dashboard === "lawyer" ? <p className="mt-5 text-sm"><Link href="/legal/profile" className="text-brand-primary underline underline-offset-4">Manage your professional profile and verification</Link></p> : null}</form> : null}
+    {options ? <form onSubmit={event => void save(event,"notifications")} className="border-b py-8"><h2 className="font-heading text-xl font-semibold">In-app notifications</h2><p className="mt-2 max-w-prose text-sm text-muted-foreground">Choose which updates appear in your notification list. This does not change access to cases, messages or feedback.</p><fieldset disabled={Boolean(busy)} className="mt-4 space-y-2">{(Object.keys(notificationLabels) as (keyof Preferences)[]).map(key => <label key={key} className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={options[key]} onChange={e => setOptions({ ...options, [key]: e.target.checked })} className="size-4 accent-brand-primary" />{notificationLabels[key]}</label>)}</fieldset><Button type="submit" disabled={Boolean(busy)} className="mt-4">{busy === "notifications" ? "Saving…" : "Save preferences"}</Button></form> : null}
+    <div className="py-8"><h2 className="font-heading text-xl font-semibold">Account security</h2><p className="mt-2 max-w-prose text-sm text-muted-foreground">Use the password-reset process to change your password securely.</p><Link href="/forgot-password" className="mt-4 inline-block text-sm font-semibold text-brand-primary underline underline-offset-4">Reset password</Link></div></section>;
+}

@@ -1,0 +1,12 @@
+import { z } from "zod";
+export const categories = { bug: "Bug", experience: "Confusing experience", ai_response: "AI response", suggestion: "Feature suggestion", other: "Other" } as const;
+export const statuses = { new: "New", in_progress: "In progress", awaiting_clarification: "Awaiting clarification", resolved: "Resolved", closed: "Closed" } as const;
+export const dashboards = { survivor: "Survivor", lawyer: "Lawyer", organisation: "the organization" } as const;
+export type Dashboard = keyof typeof dashboards;
+export const summarySchema = z.object({ id: z.uuid(), reference: z.string(), title: z.string(), category: z.enum(Object.keys(categories) as [keyof typeof categories, ...Array<keyof typeof categories>]), dashboard: z.enum(["survivor", "lawyer", "organisation"]), status: z.enum(["new", "in_progress", "awaiting_clarification", "resolved", "closed"]), created_at: z.string(), updated_at: z.string(), assignee_id: z.uuid().nullable() });
+export const pageSchema = z.object({ items: z.array(summarySchema), total: z.number(), offset: z.number(), limit: z.number() });
+export const detailSchema = summarySchema.extend({ description: z.string(), page_path: z.string(), app_version: z.string(), reporter_label: z.string(), reporter_id: z.uuid(), assignee_label: z.string().nullable(), can_manage: z.boolean(), screenshots: z.array(z.object({ id: z.uuid(), filename: z.string(), size_bytes: z.number() })), entries: z.array(z.object({ id: z.uuid(), body: z.string(), internal: z.boolean(), kind: z.string(), author_label: z.string(), created_at: z.string() })) });
+export const capabilitiesSchema = z.object({ can_manage: z.boolean() });
+export const assigneesSchema = z.array(z.object({ id: z.uuid(), label: z.string() }));
+export type FeedbackPage = z.infer<typeof pageSchema>;
+export type FeedbackDetail = z.infer<typeof detailSchema>;

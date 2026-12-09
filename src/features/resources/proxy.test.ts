@@ -1,0 +1,12 @@
+import { beforeEach,expect,it,vi } from "vitest";
+vi.mock("server-only",()=>({}));
+const mocks=vi.hoisted(()=>({user:vi.fn(),access:vi.fn(),request:vi.fn(),download:vi.fn()}));
+vi.mock("@/lib/auth/dal",()=>({requireCurrentUser:mocks.user,requireDashboardAccess:mocks.access,authenticatedRequest:mocks.request,authenticatedDownload:mocks.download}));
+vi.mock("@/lib/auth/session",()=>({clearAuthSession:vi.fn()}));
+import { resourceProxy } from "./proxy";
+import { ApiError } from "@/lib/api/client";
+beforeEach(()=>{vi.resetAllMocks();mocks.user.mockResolvedValue({});mocks.access.mockResolvedValue({});mocks.request.mockResolvedValue([]);});
+it("requires staff access before forwarding management requests",async()=>{mocks.access.mockRejectedValue(new ApiError("Forbidden",403));const response=await resourceProxy(new Request("https://local.test/api/resources?manage=true"));expect(response.status).toBe(403);expect(mocks.request).not.toHaveBeenCalled();});
+it("rejects cross-origin uploads",async()=>{const response=await resourceProxy(new Request("https://local.test/api/resources",{method:"POST",headers:{origin:"https://elsewhere.test"},body:"data"}));expect(response.status).toBe(403);expect(mocks.request).not.toHaveBeenCalled();});
+it("does not forward arbitrary query parameters",async()=>{await resourceProxy(new Request("https://local.test/api/resources?secret=anything"));expect(mocks.request).toHaveBeenCalledWith("/resources",expect.objectContaining({method:"GET"}),{persistRefresh:true});});
+it("bounds upload streams before multipart parsing",async()=>{const response=await resourceProxy(new Request("https://local.test/api/resources",{method:"POST",headers:{origin:"https://local.test","content-type":"multipart/form-data; boundary=test"},body:"x".repeat(3000001)}));expect(response.status).toBe(413);expect(mocks.request).not.toHaveBeenCalled();});

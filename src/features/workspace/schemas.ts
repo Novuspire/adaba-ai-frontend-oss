@@ -1,0 +1,10 @@
+import { z } from "zod";
+export const dashboardSchema = z.enum(["survivor", "lawyer", "organisation"]);
+export type Dashboard = z.infer<typeof dashboardSchema>;
+export const dashboardRoot = (dashboard: Dashboard) => dashboard === "lawyer" ? "legal" : dashboard;
+export const preferenceSchema = z.object({ cases: z.boolean(), messages: z.boolean(), feedback: z.boolean() });
+export const searchResultSchema = z.object({ items: z.array(z.object({ id: z.string(), kind: z.string(), title: z.string(), detail: z.string(), href: z.string().startsWith("/") })), total: z.number(), offset: z.number(), limit: z.number() });
+export const notificationPageSchema = z.object({ items: z.array(z.object({ id: z.string(), category: z.string(), title: z.string(), detail: z.string(), href: z.string().startsWith("/"), at: z.string(), read: z.boolean() })), unread_count: z.number(), window_limit: z.number() });
+export type SearchResult = z.infer<typeof searchResultSchema>;
+export type NotificationPage = z.infer<typeof notificationPageSchema>;
+export type Preferences = z.infer<typeof preferenceSchema>;

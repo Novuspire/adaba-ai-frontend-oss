@@ -1,0 +1,235 @@
+"use client";
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  Check,
+  Clock3,
+  FilePlus2,
+  FileText,
+  CircleAlert,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+
+import { Button } from "@/components/ui/button";
+import { organisationEntrance } from "@/components/organisation/motion-config";
+
+const summaryStats = [
+  { label: "New submissions", value: "3", icon: FilePlus2, tone: "blue" },
+  { label: "Awaiting assignment", value: "2", icon: Clock3, tone: "red" },
+  { label: "Active cases", value: "8", icon: UsersRound, tone: "mint" },
+  { label: "Closed cases", value: "2", icon: Check, tone: "gold" },
+] as const;
+
+const awaitingCases = [
+  { id: "AI-2025-0147", alias: "Amara K.", issue: "Online harassment", submitted: <>8 Oct 2025<br />10:24</>, priority: "High" },
+  { id: "AI-2025-0146", alias: "Lebo M.", issue: <>Image-based<br className="hidden xl:block" /> abuse</>, submitted: <>7 Oct 2025<br />16:08</>, priority: "Medium" },
+  { id: "AI-2025-0145", alias: "Zara S.", issue: "Identity theft", submitted: <>6 Oct 2025<br />14:32</>, priority: "Medium" },
+] as const;
+
+const lawyerWorkload = [
+  { initials: "SL", name: "Sara L.", cases: 4, available: true },
+  { initials: "MN", name: "Michael N.", cases: 3, available: true },
+  { initials: "PR", name: "Priya R.", cases: 2, available: false },
+  { initials: "TK", name: "Thabo K.", cases: 1, available: true },
+] as const;
+
+const attentionItems = [
+  { title: "Case withdrawn", caseId: "AI-2025-0142", time: "2h ago", icon: CircleAlert, tone: "red" },
+  { title: "Awaiting supervisor review", caseId: "AI-2025-0139", time: "6h ago", icon: UserRound, tone: "blue" },
+  { title: "Additional information required", caseId: "AI-2025-0136", time: "1d ago", icon: FileText, tone: "neutral" },
+] as const;
+
+const toneClasses = {
+  blue: { surface: "bg-brand-blue-surface", ink: "text-brand-primary" },
+  red: { surface: "bg-emergency/10", ink: "text-emergency" },
+  mint: { surface: "bg-organisation-mint", ink: "text-organisation-mint-ink" },
+  gold: { surface: "bg-brand-warm-surface", ink: "text-brand-gold-ink" },
+  neutral: { surface: "bg-muted", ink: "text-organisation-muted" },
+} as const;
+
+function OverviewHeader() {
+  return (
+    <header className="dashboard-typography mb-7 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+      <div className="max-w-3xl">
+        <h1 className="dashboard-type-page-title font-heading font-bold leading-tight tracking-[-0.03em] text-organisation-ink">Overview</h1>
+        <p className="dashboard-type-body mt-1.5 leading-6 text-organisation-muted">
+          Manage case intake, assign lawyers, and monitor progress across your organisation.
+        </p>
+      </div>
+      <div className="dashboard-type-label ml-auto pt-0.5 text-right leading-6 text-organisation-muted">
+        <p>Mon, 12 Oct 2026</p>
+        <p className="mt-1 font-heading italic text-brand-interactive">People first.<br />Progress together.</p>
+        <span aria-hidden="true" className="ml-auto mt-2 block h-0.5 w-12 bg-brand-gold-soft" />
+      </div>
+    </header>
+  );
+}
+
+function SummaryStatsSection() {
+  return (
+    <section aria-label="Case summary" className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+      {summaryStats.map(({ label, value, icon: Icon, tone }) => {
+        const colors = toneClasses[tone];
+        return (
+          <article key={label} className="dashboard-typography flex min-h-[112px] items-center gap-5 rounded-[10px] border border-organisation-line bg-organisation-surface px-5 py-4 sm:px-5">
+            <span className={`flex size-[64px] shrink-0 items-center justify-center rounded-full ${colors.surface} ${colors.ink}`}>
+              <Icon aria-hidden="true" className="size-[27px]" strokeWidth={1.9} />
+            </span>
+            <div>
+              <p className="dashboard-type-metric font-heading font-bold leading-none tracking-[-0.03em] text-organisation-ink">{value}</p>
+              <h2 className="dashboard-type-label mt-2 font-medium leading-5 text-organisation-muted">{label}</h2>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
+function CasesAwaitingAssignmentSection() {
+  return (
+    <section aria-labelledby="assignment-title" className="dashboard-typography min-w-0 rounded-[10px] border border-organisation-line bg-organisation-surface p-5 sm:p-6">
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h2 id="assignment-title" className="dashboard-type-section-title font-heading font-bold leading-tight tracking-[-0.025em] text-organisation-ink">Cases awaiting assignment</h2>
+        <Link href="/organisation/cases" className="dashboard-type-label inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md px-1 font-medium text-brand-interactive outline-none hover:text-brand-primary-dark focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+          View all <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+      <div className="-mx-1 overflow-x-auto px-1">
+        <table className="w-full min-w-[600px] table-fixed border-collapse text-left">
+          <colgroup>
+            <col className="w-[16%]" />
+            <col className="w-[14%]" />
+            <col className="w-[20%]" />
+            <col className="w-[15%]" />
+            <col className="w-[13%]" />
+            <col className="w-[22%]" />
+          </colgroup>
+          <thead>
+            <tr className="dashboard-type-meta border-b border-organisation-line font-medium text-organisation-muted">
+              <th scope="col" className="pb-3 pr-3 font-medium">Case ID</th>
+              <th scope="col" className="pb-3 pr-3 font-medium">Survivor (alias)</th>
+              <th scope="col" className="pb-3 pr-3 font-medium">Issue type</th>
+              <th scope="col" className="pb-3 pr-3 font-medium">Submitted</th>
+              <th scope="col" className="pb-3 pr-3 font-medium">Priority</th>
+              <th scope="col" className="pb-3 text-right font-medium">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {awaitingCases.map((caseItem) => (
+              <tr key={caseItem.id} className="border-b border-organisation-line last:border-b-0">
+                <td className="dashboard-type-data whitespace-nowrap py-3.5 pr-3 font-heading font-semibold text-organisation-ink">{caseItem.id}</td>
+                <td className="dashboard-type-data whitespace-nowrap py-3.5 pr-3 font-medium text-organisation-ink">{caseItem.alias}</td>
+                <td className="dashboard-type-data py-3.5 pr-3 leading-5 text-organisation-muted">{caseItem.issue}</td>
+                <td className="dashboard-type-data whitespace-nowrap py-3.5 pr-3 leading-5 text-organisation-muted">{caseItem.submitted}</td>
+                <td className="py-3.5 pr-3">
+                  <span className={`dashboard-type-meta inline-flex min-h-8 items-center rounded-md px-2.5 font-semibold ${caseItem.priority === "High" ? "bg-emergency/10 text-emergency" : "bg-brand-warm-surface text-brand-gold-ink"}`}>
+                    {caseItem.priority}
+                  </span>
+                </td>
+                <td className="py-3.5 text-right">
+                  <Button nativeButton={false} render={<Link href="/organisation/cases" />} size="sm" className="dashboard-type-meta h-9 bg-brand-primary-dark px-3 font-medium text-white shadow-sm hover:bg-brand-primary">
+                    Assign lawyer
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function LawyerWorkloadSection() {
+  return (
+    <section aria-labelledby="workload-title" className="dashboard-typography rounded-[10px] border border-organisation-line bg-organisation-surface p-5 sm:p-6">
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h2 id="workload-title" className="dashboard-type-section-title font-heading font-bold leading-tight tracking-[-0.025em] text-organisation-ink">Lawyer workload</h2>
+        <Link href="/organisation/users" className="dashboard-type-label inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md px-1 font-medium text-brand-interactive outline-none hover:text-brand-primary-dark focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+          View all <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+      <div className="dashboard-type-meta grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-4 border-b border-organisation-line pb-3 font-medium text-organisation-muted">
+        <span>Lawyer</span><span>Active cases</span><span>Availability</span>
+      </div>
+      <ul aria-label="Lawyer active case counts">
+        {lawyerWorkload.map(({ initials, name, cases, available }) => (
+          <li key={name} className="grid min-h-[58px] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 border-b border-organisation-line last:border-b-0">
+            <span className="flex min-w-0 items-center gap-3">
+              <span aria-hidden="true" className="dashboard-type-meta flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-blue-surface font-heading font-semibold text-organisation-sand-ink">{initials}</span>
+              <span className="dashboard-type-data truncate font-medium text-organisation-ink">{name}</span>
+            </span>
+            <span className="min-w-8 text-center text-organisation-muted">{cases}</span>
+            <span className={`dashboard-type-meta inline-flex min-h-8 min-w-[94px] items-center justify-center gap-2 rounded-md px-2.5 font-semibold ${available ? "bg-organisation-mint text-organisation-mint-ink" : "bg-brand-warm-surface text-brand-gold-ink"}`}>
+              <span aria-hidden="true" className={`size-2 rounded-full ${available ? "bg-organisation-mint-ink" : "bg-brand-gold-ink"}`} />
+              {available ? "Available" : "Busy"}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function NeedsAttentionSection() {
+  return (
+    <section aria-labelledby="attention-title" className="dashboard-typography rounded-[10px] border border-organisation-line bg-organisation-surface p-5 sm:p-6">
+      <div className="mb-3 flex items-center justify-between gap-4">
+        <h2 id="attention-title" className="dashboard-type-section-title font-heading font-bold leading-tight tracking-[-0.025em] text-organisation-ink">Needs attention</h2>
+        <Link href="/organisation/cases" className="dashboard-type-label inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md px-1 font-medium text-brand-interactive outline-none hover:text-brand-primary-dark focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+          View all <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+      <ul>
+        {attentionItems.map(({ title, caseId, time, icon: Icon, tone }) => {
+          const colors = toneClasses[tone];
+          return (
+            <li key={caseId} className="flex min-h-[72px] items-center gap-4 border-b border-organisation-line py-3 last:border-b-0 last:pb-0">
+              <span className={`flex size-11 shrink-0 items-center justify-center rounded-full ${colors.surface} ${colors.ink}`}>
+                <Icon aria-hidden="true" className="size-[20px]" strokeWidth={1.9} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="dashboard-type-data font-medium leading-5 text-organisation-ink">{title}</p>
+                <p className="dashboard-type-data mt-0.5 text-organisation-muted">{caseId}</p>
+              </div>
+              <time className="dashboard-type-data shrink-0 text-organisation-muted">{time}</time>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+export function OrganisationOverviewSection() {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <div className="dashboard-typography mx-auto w-full max-w-[1440px] px-5 py-7 sm:px-7 sm:py-8 lg:px-7 lg:py-8 xl:px-8">
+      <motion.div {...organisationEntrance("content", 0.06, reducedMotion)}>
+        <OverviewHeader />
+      </motion.div>
+      <motion.div {...organisationEntrance("content", 0.1, reducedMotion)}>
+        <SummaryStatsSection />
+      </motion.div>
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(360px,1fr)]">
+        <motion.div {...organisationEntrance("content", 0.14, reducedMotion)}>
+          <CasesAwaitingAssignmentSection />
+        </motion.div>
+        <div className="grid items-start gap-4">
+          <motion.div {...organisationEntrance("content", 0.18, reducedMotion)}>
+            <LawyerWorkloadSection />
+          </motion.div>
+          <motion.div {...organisationEntrance("content", 0.22, reducedMotion)}>
+            <NeedsAttentionSection />
+          </motion.div>
+        </div>
+      </div>
+      <p className="sr-only">Sample dashboard figures and case details for layout preview.</p>
+    </div>
+  );
+}

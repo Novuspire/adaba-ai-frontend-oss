@@ -1,0 +1,507 @@
+{
+  "initial": {
+    "policy": {
+      "version": "adaba-assessment-v1-approved",
+      "status": "approved_internal_policy",
+      "evidence": {
+        "narrative": {
+          "label": "Survivor narrative",
+          "weight": 20,
+          "guidance": "Assess documented events, sequence, platform and impact; unclear recall is an information gap, never evidence of dishonesty."
+        },
+        "identifiers": {
+          "label": "Identity information",
+          "weight": 10,
+          "guidance": "Document identifiers available and what is unknown. An explicitly unknown offender does not require a legal name; do not penalise anonymity itself."
+        },
+        "digital": {
+          "label": "Digital evidence",
+          "weight": 30,
+          "guidance": "Assess relevant material supplied and reviewed for coverage/context, not file count. Upload alone does not establish quality, relevance or authenticity."
+        },
+        "integrity": {
+          "label": "Evidence integrity",
+          "weight": 20,
+          "guidance": "Assess recorded provenance, originals, timestamps/metadata and preservation. Hashing supports consistency, not truth. Flag altered material; do not reject it automatically."
+        },
+        "legal": {
+          "label": "Legal relevance",
+          "weight": 10,
+          "guidance": "Record applicable jurisdiction and reviewed connections to legal sources. Leave unknown when applicability or sources need clarification."
+        },
+        "corroboration": {
+          "label": "Corroborating material",
+          "weight": 10,
+          "guidance": "Assess available independent supporting context, witnesses or prior complaints. Absence does not discredit the survivor or block assistance."
+        }
+      },
+      "risk": {
+        "physical": {
+          "label": "Immediate physical danger",
+          "weight": 30,
+          "guidance": "Current reported threats, access to survivor, stalking, weapons or previous assault; establish timing and context."
+        },
+        "digital_severity": {
+          "label": "Severity of digital abuse",
+          "weight": 20,
+          "guidance": "Reported exploitation, intimate-image abuse, hacking, impersonation or fraud; do not claim an attachment was examined unless it was."
+        },
+        "escalation": {
+          "label": "Escalation pattern",
+          "weight": 15,
+          "guidance": "Change in frequency/severity, platforms, actors or offline reach."
+        },
+        "support_needs": {
+          "label": "Survivor vulnerability / support needs",
+          "weight": 15,
+          "guidance": "Assess disclosed barriers to safety and additional support needs. Never infer protected identity or collect sensitive attributes solely to increase this score."
+        },
+        "psychological": {
+          "label": "Psychological impact",
+          "weight": 10,
+          "guidance": "Reported fear, disrupted sleep/work, isolation or distress. This is not a diagnosis."
+        },
+        "exposure": {
+          "label": "Exposure",
+          "weight": 10,
+          "guidance": "Reported audience, persistence and dissemination; do not assume publication or view counts."
+        }
+      },
+      "urgent_flags": {
+        "immediate_danger": "Immediate or imminent physical danger",
+        "death_or_weapon_threat": "Current or unresolved reported death or weapon threat",
+        "sexual_extortion": "Current or unresolved reported sexual extortion / intimate-image blackmail",
+        "child_sexual_harm": "Current child sexual exploitation or child safeguarding concern",
+        "acute_self_harm_concern": "Reported immediate self-harm concern requiring safeguarding review",
+        "professional_concern": "Reviewer judges urgent safeguarding review necessary"
+      },
+      "evidence_scale": {
+        "0": "Known information/material absent or not supplied",
+        "1": "Partial: substantial gaps remain",
+        "2": "Adequate: usable for initial legal assessment, with named gaps",
+        "3": "Substantially complete for this category, with basis documented"
+      },
+      "risk_scale": {
+        "0": "Explicitly assessed: no current concern identified in this domain",
+        "1": "Limited concern requiring follow-up",
+        "2": "Substantial concern requiring priority review",
+        "3": "Severe/current concern requiring urgent review"
+      },
+      "risk_thresholds": {
+        "medium": 25,
+        "high": 50
+      },
+      "evidence_bands": [
+        [
+          85,
+          "Excellent"
+        ],
+        [
+          70,
+          "Good"
+        ],
+        [
+          50,
+          "Moderate"
+        ],
+        [
+          30,
+          "Limited"
+        ],
+        [
+          0,
+          "Initial Report"
+        ]
+      ],
+      "review_target_hours": {
+        "High": 0,
+        "Medium": 48,
+        "Low": 120,
+        "Needs assessment": 24
+      },
+      "references": [
+        "https://docs.google.com/document/d/1PkK125jVdSHjxGKpYS8g-brJuwty___s/edit",
+        "https://safelives.org.uk/resources-for-professionals/dash-resources/",
+        "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+        "https://www.techsafety.org/documentationtips"
+      ]
+    },
+    "snapshot_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": 0,
+    "review": null,
+    "can_edit": true,
+    "legal_readiness": {
+      "status": "under_review",
+      "label": "Awaiting legal review / preparation",
+      "source": "Human workflow"
+    },
+    "inventory": {
+      "evidence_count": 0,
+      "files_with_checksum": 0,
+      "accepted_items": 0,
+      "attachment_analysis": "Not automatically analysed for this assessment."
+    }
+  },
+  "saved": {
+    "policy": {
+      "version": "adaba-assessment-v1-approved",
+      "status": "approved_internal_policy",
+      "evidence": {
+        "narrative": {
+          "label": "Survivor narrative",
+          "weight": 20,
+          "guidance": "Assess documented events, sequence, platform and impact; unclear recall is an information gap, never evidence of dishonesty."
+        },
+        "identifiers": {
+          "label": "Identity information",
+          "weight": 10,
+          "guidance": "Document identifiers available and what is unknown. An explicitly unknown offender does not require a legal name; do not penalise anonymity itself."
+        },
+        "digital": {
+          "label": "Digital evidence",
+          "weight": 30,
+          "guidance": "Assess relevant material supplied and reviewed for coverage/context, not file count. Upload alone does not establish quality, relevance or authenticity."
+        },
+        "integrity": {
+          "label": "Evidence integrity",
+          "weight": 20,
+          "guidance": "Assess recorded provenance, originals, timestamps/metadata and preservation. Hashing supports consistency, not truth. Flag altered material; do not reject it automatically."
+        },
+        "legal": {
+          "label": "Legal relevance",
+          "weight": 10,
+          "guidance": "Record applicable jurisdiction and reviewed connections to legal sources. Leave unknown when applicability or sources need clarification."
+        },
+        "corroboration": {
+          "label": "Corroborating material",
+          "weight": 10,
+          "guidance": "Assess available independent supporting context, witnesses or prior complaints. Absence does not discredit the survivor or block assistance."
+        }
+      },
+      "risk": {
+        "physical": {
+          "label": "Immediate physical danger",
+          "weight": 30,
+          "guidance": "Current reported threats, access to survivor, stalking, weapons or previous assault; establish timing and context."
+        },
+        "digital_severity": {
+          "label": "Severity of digital abuse",
+          "weight": 20,
+          "guidance": "Reported exploitation, intimate-image abuse, hacking, impersonation or fraud; do not claim an attachment was examined unless it was."
+        },
+        "escalation": {
+          "label": "Escalation pattern",
+          "weight": 15,
+          "guidance": "Change in frequency/severity, platforms, actors or offline reach."
+        },
+        "support_needs": {
+          "label": "Survivor vulnerability / support needs",
+          "weight": 15,
+          "guidance": "Assess disclosed barriers to safety and additional support needs. Never infer protected identity or collect sensitive attributes solely to increase this score."
+        },
+        "psychological": {
+          "label": "Psychological impact",
+          "weight": 10,
+          "guidance": "Reported fear, disrupted sleep/work, isolation or distress. This is not a diagnosis."
+        },
+        "exposure": {
+          "label": "Exposure",
+          "weight": 10,
+          "guidance": "Reported audience, persistence and dissemination; do not assume publication or view counts."
+        }
+      },
+      "urgent_flags": {
+        "immediate_danger": "Immediate or imminent physical danger",
+        "death_or_weapon_threat": "Current or unresolved reported death or weapon threat",
+        "sexual_extortion": "Current or unresolved reported sexual extortion / intimate-image blackmail",
+        "child_sexual_harm": "Current child sexual exploitation or child safeguarding concern",
+        "acute_self_harm_concern": "Reported immediate self-harm concern requiring safeguarding review",
+        "professional_concern": "Reviewer judges urgent safeguarding review necessary"
+      },
+      "evidence_scale": {
+        "0": "Known information/material absent or not supplied",
+        "1": "Partial: substantial gaps remain",
+        "2": "Adequate: usable for initial legal assessment, with named gaps",
+        "3": "Substantially complete for this category, with basis documented"
+      },
+      "risk_scale": {
+        "0": "Explicitly assessed: no current concern identified in this domain",
+        "1": "Limited concern requiring follow-up",
+        "2": "Substantial concern requiring priority review",
+        "3": "Severe/current concern requiring urgent review"
+      },
+      "risk_thresholds": {
+        "medium": 25,
+        "high": 50
+      },
+      "evidence_bands": [
+        [
+          85,
+          "Excellent"
+        ],
+        [
+          70,
+          "Good"
+        ],
+        [
+          50,
+          "Moderate"
+        ],
+        [
+          30,
+          "Limited"
+        ],
+        [
+          0,
+          "Initial Report"
+        ]
+      ],
+      "review_target_hours": {
+        "High": 0,
+        "Medium": 48,
+        "Low": 120,
+        "Needs assessment": 24
+      },
+      "references": [
+        "https://docs.google.com/document/d/1PkK125jVdSHjxGKpYS8g-brJuwty___s/edit",
+        "https://safelives.org.uk/resources-for-professionals/dash-resources/",
+        "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+        "https://www.techsafety.org/documentationtips"
+      ]
+    },
+    "snapshot_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": 1,
+    "review": {
+      "id": "b0000000-0000-4000-8000-000000000001",
+      "version": 1,
+      "reviewer_id": "b0000000-0000-4000-8000-000000000002",
+      "at": "2026-11-23T12:00:00Z",
+      "review_target_at": "2026-11-23T12:00:00Z",
+      "findings": {
+        "evidence": {
+          "narrative": {
+            "rating": 0,
+            "reason": "No current narrative supplied."
+          },
+          "identifiers": {
+            "rating": null,
+            "reason": ""
+          },
+          "digital": {
+            "rating": null,
+            "reason": ""
+          },
+          "integrity": {
+            "rating": null,
+            "reason": ""
+          },
+          "legal": {
+            "rating": null,
+            "reason": ""
+          },
+          "corroboration": {
+            "rating": null,
+            "reason": ""
+          }
+        },
+        "risk": {
+          "physical": {
+            "rating": null,
+            "reason": ""
+          },
+          "digital_severity": {
+            "rating": null,
+            "reason": ""
+          },
+          "escalation": {
+            "rating": null,
+            "reason": ""
+          },
+          "support_needs": {
+            "rating": null,
+            "reason": ""
+          },
+          "psychological": {
+            "rating": null,
+            "reason": ""
+          },
+          "exposure": {
+            "rating": null,
+            "reason": ""
+          }
+        },
+        "urgent_flags": {
+          "immediate_danger": true,
+          "death_or_weapon_threat": null,
+          "sexual_extortion": null,
+          "child_sexual_harm": null,
+          "acute_self_harm_concern": null,
+          "professional_concern": null
+        },
+        "gaps": [],
+        "note": "Fictional urgent review; establish safe contact."
+      },
+      "result": {
+        "policy_version": "adaba-assessment-v1-approved",
+        "policy_status": "approved_internal_policy",
+        "evidence": {
+          "categories": [
+            {
+              "key": "narrative",
+              "label": "Survivor narrative",
+              "weight": 20,
+              "guidance": "Assess documented events, sequence, platform and impact; unclear recall is an information gap, never evidence of dishonesty.",
+              "rating": 0,
+              "reason": "No current narrative supplied.",
+              "points": 0.0
+            },
+            {
+              "key": "identifiers",
+              "label": "Identity information",
+              "weight": 10,
+              "guidance": "Document identifiers available and what is unknown. An explicitly unknown offender does not require a legal name; do not penalise anonymity itself.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "digital",
+              "label": "Digital evidence",
+              "weight": 30,
+              "guidance": "Assess relevant material supplied and reviewed for coverage/context, not file count. Upload alone does not establish quality, relevance or authenticity.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "integrity",
+              "label": "Evidence integrity",
+              "weight": 20,
+              "guidance": "Assess recorded provenance, originals, timestamps/metadata and preservation. Hashing supports consistency, not truth. Flag altered material; do not reject it automatically.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "legal",
+              "label": "Legal relevance",
+              "weight": 10,
+              "guidance": "Record applicable jurisdiction and reviewed connections to legal sources. Leave unknown when applicability or sources need clarification.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "corroboration",
+              "label": "Corroborating material",
+              "weight": 10,
+              "guidance": "Assess available independent supporting context, witnesses or prior complaints. Absence does not discredit the survivor or block assistance.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            }
+          ],
+          "score": null,
+          "lower_bound": 0,
+          "upper_bound": 80,
+          "coverage": 20,
+          "complete": false,
+          "rating": null
+        },
+        "risk": {
+          "categories": [
+            {
+              "key": "physical",
+              "label": "Immediate physical danger",
+              "weight": 30,
+              "guidance": "Current reported threats, access to survivor, stalking, weapons or previous assault; establish timing and context.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "digital_severity",
+              "label": "Severity of digital abuse",
+              "weight": 20,
+              "guidance": "Reported exploitation, intimate-image abuse, hacking, impersonation or fraud; do not claim an attachment was examined unless it was.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "escalation",
+              "label": "Escalation pattern",
+              "weight": 15,
+              "guidance": "Change in frequency/severity, platforms, actors or offline reach.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "support_needs",
+              "label": "Survivor vulnerability / support needs",
+              "weight": 15,
+              "guidance": "Assess disclosed barriers to safety and additional support needs. Never infer protected identity or collect sensitive attributes solely to increase this score.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "psychological",
+              "label": "Psychological impact",
+              "weight": 10,
+              "guidance": "Reported fear, disrupted sleep/work, isolation or distress. This is not a diagnosis.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            },
+            {
+              "key": "exposure",
+              "label": "Exposure",
+              "weight": 10,
+              "guidance": "Reported audience, persistence and dissemination; do not assume publication or view counts.",
+              "rating": null,
+              "reason": "",
+              "points": null
+            }
+          ],
+          "score": null,
+          "lower_bound": 0,
+          "upper_bound": 100,
+          "coverage": 0,
+          "complete": false,
+          "level": "High",
+          "urgent_flags": [
+            "immediate_danger"
+          ],
+          "urgent_override": true,
+          "screen_complete": false,
+          "review_target_hours": 0
+        },
+        "gaps": [
+          "Survivor narrative: No current narrative supplied.",
+          "Identity information: not yet assessed",
+          "Digital evidence: not yet assessed",
+          "Evidence integrity: not yet assessed",
+          "Legal relevance: not yet assessed",
+          "Corroborating material: not yet assessed"
+        ],
+        "next_action": "Urgent safeguarding review now; establish a safe contact method and record the response.",
+        "notice": "Approved internal assessment policy. Not externally validated; Not credibility, authenticity, clinical diagnosis or legal-outcome prediction. No automatic referrals or emergency dispatch."
+      },
+      "stale": false
+    },
+    "can_edit": true,
+    "legal_readiness": {
+      "status": "under_review",
+      "label": "Awaiting legal review / preparation",
+      "source": "Human workflow"
+    },
+    "inventory": {
+      "evidence_count": 0,
+      "files_with_checksum": 0,
+      "accepted_items": 0,
+      "attachment_analysis": "Not automatically analysed for this assessment."
+    }
+  }
+}
